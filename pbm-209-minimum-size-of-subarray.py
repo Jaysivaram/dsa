@@ -29,89 +29,35 @@
 # # 1 <= nums[i] <= 104
 
 
-# def divide(nums):
-
-#     if(len(nums) ==1): return nums
-#     mid = len(nums) // 2
-
-#     left = divide(nums[:mid])
-
-#     right = divide(nums[mid:])
-
-#     return merge(left,right)
 
 
-# def merge(left,right):
 
-#     i = 0
 
-#     j = 0
-
-#     result = []
-
-#     while i<len(left) and j<len(right):
-
-#         if left[i] < right[j]:
-
-#             result.append(left[i])
-#             i += 1
-
-#         else:
-#             result.append(right[j])
-#             j += 1
-
+def minimumSubArraySize(nums,k):
 
     
-#     result.extend(left[i:])
-#     result.extend(right[j:])
-
-
-#     return result
-
-# def minimumSubArraySize(nums,k):
-
-#     nums = divide(nums)
-
-#     windowSize = nums[0]
-
-#     left = 0
-#     right =1
-
-#     if nums[0] == k: return
-
-
-#     for i in range(right,len(nums) -1):
-
-#         windowSize += nums[i]
-
-#         if windowSize == k:
-
-#             windowSize -=[nums[left]]
-
-#             left -=1
-
-
-#         elif windowSize < k:
-
-#             right+=1
-
-#         else: break
-
-
-
-
-
-#     print(nums,left,right)
-
-
+    left = 0
+    minSum = 0
+    minwindow = float("inf")
         
 
+    for i in range(len(nums)):
+
+        minSum += nums[i]
+
+        while minSum >= k:
+            minwindow = min(minwindow , i-left+1)
+            minSum -= nums[left]
+
+            left +=1
+
+    return minwindow if minwindow != float('inf') else 0
+
+        
+    
 
 
    
 
-
-
-
-# minimumSubArraySize([2,3,1,2,4,3],7)
+print(minimumSubArraySize([1,1,1,1],7))
 
