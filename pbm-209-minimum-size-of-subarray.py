@@ -59,5 +59,5 @@ def minimumSubArraySize(nums,k):
 
    
 
-print(minimumSubArraySize([1,1,1,1],7))
+print(minimumSubArraySize([2,3,1,2,4,3],7))
 
