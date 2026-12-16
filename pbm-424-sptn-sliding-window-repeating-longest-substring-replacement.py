@@ -37,6 +37,11 @@ def characterReplacement(s,k):
     if len(s) == 1:
         return 1
 
+    
+    left = 0
+    maxlen = 0
+    replace = "B"
+
 
     for right in range(len(s)):
 
